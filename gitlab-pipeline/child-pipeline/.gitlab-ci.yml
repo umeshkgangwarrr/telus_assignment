@@ -1,0 +1,18 @@
+#This is a GitLab CI/CD configuration file that defines a parent pipeline which triggers a child pipeline.
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - echo "Build parent"
+
+trigger_child:
+  stage: test
+  trigger:
+    include:
+      - local: .gitlab-ci/child-ci.yml
+    strategy: depend
+  variables:
+    PARENT_VAR: "value123"

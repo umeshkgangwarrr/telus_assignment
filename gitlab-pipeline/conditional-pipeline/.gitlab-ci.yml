@@ -1,0 +1,18 @@
+stages:
+  - build
+  - test
+
+build_main:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - echo "Build only on main"
+
+test_main:
+  stage: test
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never  # Fallback prevents other branches from running
+  script:
+    - echo "Test only on main"

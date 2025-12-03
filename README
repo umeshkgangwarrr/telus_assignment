@@ -1,0 +1,16 @@
+# DevOps Pipelines & Utilities
+
+This repo contains:
+- **Upstream/Downstream GitLab pipelines** with artifact passing
+- **Reusable pipeline templates** with parameters
+- **Branch condition workflows** (main-only)
+- **Selenium Java test suite** for public URLs
+- **Bash scripts** for CPU/memory monitoring and log cleanup
+
+## Usage
+- Place `.gitlab-ci.yml` files in respective repos.
+- Run `cpu_mem_monitor.sh` for live monitoring.
+- Schedule `log_cleaner_size.sh` or `log_cleaner_disk.sh` via cron.
+- Run Selenium tests with:
+  ```bash
+  mvn test -DTARGET_URL="https://www.wikipedia.org"

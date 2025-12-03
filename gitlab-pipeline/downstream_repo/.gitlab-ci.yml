@@ -1,0 +1,19 @@
+stages:
+  - test
+  - deploy
+
+consume_upstream:
+  stage: test
+  script:
+    - echo "Triggered by upstream pipeline"
+    - echo "UPSTREAM_COMMIT_SHA=$UPSTREAM_COMMIT_SHA"
+    - echo "BUILD_ID=$BUILD_ID"
+    - echo "Downloading upstream artifact (if shared externally or via job token)"
+    - curl --header "JOB-TOKEN: $CI_JOB_TOKEN" -L "$ARTIFACT_URL" -o upstream_artifacts.zip"
+    - unzip -o upstream_artifacts.zip || true
+
+deploy_downstream:
+  stage: deploy
+  needs: ["consume_upstream"]
+  script:
+    - echo "Deploying with data from upstream..."

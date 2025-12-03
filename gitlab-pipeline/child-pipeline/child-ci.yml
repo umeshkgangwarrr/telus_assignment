@@ -1,0 +1,7 @@
+stages:
+  - child
+
+child_job:
+  stage: child
+  script:
+    - echo "Running child pipeline with PARENT_VAR=$PARENT_VAR"

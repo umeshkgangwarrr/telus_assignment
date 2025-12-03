@@ -1,0 +1,28 @@
+#Consumer repo (.gitlab-ci.yml) reusing with parameters from a template repo (.gitlab-ci-template.yml)    
+# This variable can be accessed in the child pipeline as $PARENT_VAR
+include:
+  - project: gitlab-pipeline/pipeline-template
+    ref: main
+    file: /templates/.gitlab-ci-template.yml
+
+# Override variables "parameters"
+variables:
+  APP_NAME: "orders-service"
+  ENVIRONMENT: "staging"
+  DOCKER_IMAGE: "registry.example.com/orders:${CI_COMMIT_SHORT_SHA}"
+  RUN_TESTS: "false"
+
+# Optionally override or extend jobs
+build_template:
+  before_script:
+    - echo "Custom pre-build for $APP_NAME"
+  script:
+    - echo "Custom build steps for $APP_NAME"
+    - docker build -f Dockerfile.staging -t "$DOCKER_IMAGE" .
+    - docker push "$DOCKER_IMAGE"
+
+deploy_template:
+  script:
+    - echo "Custom deploy to $ENVIRONMENT"
+    - ./scripts/deploy_staging.sh "$DOCKER_IMAGE"
+

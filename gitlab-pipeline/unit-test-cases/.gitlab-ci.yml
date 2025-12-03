@@ -1,0 +1,17 @@
+#################################
+  #Run mvn -q -DskipTests=false test -DTARGET_URL="https://www.wikipedia.org" locally (or in a runner) to validate.
+#################################
+
+stages:
+  - test
+
+selenium_tests:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  variables:
+    MAVEN_OPTS: "-Dmaven.test.failure.ignore=false"
+  services:
+    - name: selenium/standalone-chrome:latest
+      alias: chrome
+  script:
+    - mvn -q -DskipTests=false test -DTARGET_URL="https://www.wikipedia.org"

@@ -1,0 +1,26 @@
+stages:
+  - build
+  - trigger
+
+build_app:
+  stage: build
+  script:
+    - echo "Building upstream app..."
+  artifacts:
+    paths:
+      - build/
+    expire_in: 1 hour
+
+trigger_downstream:
+  stage: trigger
+  needs: ["build_app"]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+  trigger:
+    project: gitlab-pipeline/downstream_repo
+    branch: main
+    strategy: depend
+  variables:
+    UPSTREAM_COMMIT_SHA: "$CI_COMMIT_SHA"
+    BUILD_ID: "$CI_PIPELINE_ID"
+    ARTIFACT_URL: "${CI_PROJECT_URL}/-/jobs/${CI_JOB_ID}/artifacts/download?file_type=archive"
